@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "week": 1,
+  "milestone": "W1",
+  "title": "Computational Rights Foundation",
+  "status": "IN_PROGRESS",
+  "funding_phase": "PRE_AWARD",
+  "chapter_status": "NOT_STARTED",
+  "sdf_status": "NOT_CONFIRMED",
+  "external_review": {
+    "feedback_ref": null,
+    "sdf_evidence_ref": null
+  },
+  "candidate_commit": null,
+  "network": null,
+  "contracts": [],
+  "transactions": [],
+  "deliverables": [
+    {
+      "id": "W1-D01",
+      "title": "Repository bootstrap",
+      "issues": [
+        "CRA-000"
+      ],
+      "kind": "MANDATORY",
+      "status": "DONE",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Reproducible build and checks; compatibility matrix backed by sources; reviewed baseline; no secrets.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": [
+        {
+          "path": "reviews/W1/CRA-000.md",
+          "sha256": "11dadf51bbe7a3c02580e5cb02288982343e1c5c93dd8cc614557e8a94d00401"
+        }
+      ],
+      "evidence_scope": "INTERNAL_ENGINEERING",
+      "internal_evidence_ref": "reviews/W1/CRA-000.md",
+      "ratification_ref": "reviews/W1/CRA-000.md",
+      "public_verification": "PENDING — first public CI run on the first public commit"
+    },
+    {
+      "id": "W1-D02",
+      "title": "Formal rights model",
+      "issues": [
+        "CRA-001"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Valid and invalid vectors; the reference model conserves capacity and rejects illegal transitions.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W1-D03",
+      "title": "Capacity and offer registry",
+      "issues": [
+        "CRA-002"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "An authorized provider publishes; a third party cannot modify; active capacity is immutable; a domain collision is rejected.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W1-D04",
+      "title": "Basic reservations",
+      "issues": [
+        "CRA-003"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "With 100 units: 70 accepted, a second 70 rejected; cancellation releases only the unexecuted balance; the no-payment test mode is clearly marked.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W1-D05",
+      "title": "Stellar Testnet deployment",
+      "issues": [
+        "CRA-004"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "A reservation and a rejection verifiable on Testnet; a simulation is never reported as a confirmed transaction.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W1-D06",
+      "title": "W1 gate",
+      "issues": [
+        "CRA-005"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Evidence traceable to a commit SHA; explicit risks and open items; human technical approval before W2.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    }
+  ],
+  "note": "Public manifest. Validated by scripts/validate_milestone_evidence.py; validation never implies Chapter or SDF acceptance."
+}

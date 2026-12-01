@@ -1,0 +1,56 @@
+name: Rust / Soroban workspace
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+  # Pinned; see docs/development/setup.md
+  STELLAR_CLI_VERSION: "30.0.1"
+  STELLAR_CLI_SHA256: "48c70074020e09af0a3ebbd2bf62d53c9aec47935e49a112d3cd90fb4e37658f"
+jobs:
+  workspace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain (rust-toolchain.toml)
+        run: |
+          rustup toolchain install
+          rustup show active-toolchain
+          rustc -Vv && cargo -V
+      - name: Install stellar-cli (release binary, checksum verificado)
+        run: |
+          f="stellar-cli-${STELLAR_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSLo "$f" "https://github.com/stellar/stellar-cli/releases/download/v${STELLAR_CLI_VERSION}/$f"
+          echo "${STELLAR_CLI_SHA256}  $f" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" && tar -xzf "$f" -C "$HOME/.local/bin" stellar
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: stellar version
+      - run: cargo fetch --locked
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: stellar contract build --locked
+      - name: Build environment and WASM SHA-256
+        run: |
+          {
+            echo "## Build environment"
+            echo '```'
+            echo "commit: ${GITHUB_SHA}"
+            echo "runner: ${RUNNER_OS} ${RUNNER_ARCH} image=${ImageOS:-unknown} version=${ImageVersion:-unknown}"
+            uname -srm
+            rustc -Vv
+            cargo -V
+            stellar version
+            echo "target: wasm32v1-none"
+            echo "RUSTFLAGS=${RUSTFLAGS:-<unset>} CARGO_BUILD_RUSTFLAGS=${CARGO_BUILD_RUSTFLAGS:-<unset>}"
+            echo "Cargo.lock: $(sha256sum Cargo.lock | cut -d' ' -f1)"
+            echo "rust-toolchain.toml: $(sha256sum rust-toolchain.toml | cut -d' ' -f1)"
+            echo '```'
+            echo "## WASM SHA-256"
+            echo '```'
+            (cd target/wasm32v1-none/release && sha256sum ./*.wasm && wc -c ./*.wasm)
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

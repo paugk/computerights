@@ -1,0 +1,156 @@
+[
+  {
+    "id": "INV-01",
+    "requirement": "K, C, H y cantidades no negativas",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-02",
+    "requirement": "C+H≤K",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-03",
+    "requirement": "Perfil compatible",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-04",
+    "requirement": "Ventana compatible",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-05",
+    "requirement": "Presupuesto comprometido no reutilizable",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-06",
+    "requirement": "Fallo sin efecto económico",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-07",
+    "requirement": "Batch atómico si habilitado",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-08",
+    "requirement": "Recibo no contabilizado dos veces",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-09",
+    "requirement": "Consumo ≤ unidades autorizadas",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-10",
+    "requirement": "Liquidación única",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-11",
+    "requirement": "E=P+R y saldo ≥ pasivos",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-12",
+    "requirement": "Auth obligatoria",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-13",
+    "requirement": "Versión obsoleta rechazada",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-14",
+    "requirement": "Vencimiento no prolonga derecho",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-15",
+    "requirement": "Oferta suspendida no reserva",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-16",
+    "requirement": "Suspensión preserva obligaciones",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-17",
+    "requirement": "Firma vinculada al dominio",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-18",
+    "requirement": "Recuperación no duplica compromiso",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-19",
+    "requirement": "LLM no altera política",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-20",
+    "requirement": "Consumo no se libera en ventana",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-21",
+    "requirement": "Sin solapamiento en mismo dominio declarado",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  },
+  {
+    "id": "INV-22",
+    "requirement": "RPC incierto obliga a reconciliar",
+    "status": "NOT_TESTED",
+    "tests": [],
+    "evidence": []
+  }
+]

@@ -1,0 +1,32 @@
+name: Planning consistency
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  # Pinned version; tarball checksum from the official checksums.txt.
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # full history: secret scan of all commits; script tests check commit existence
+      - name: Install Gitleaks (release binary, checksum verified)
+        run: |
+          f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo "$RUNNER_TEMP/$f" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$f"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" version
+      - name: Secret scan (full Git history, default rules, findings redacted, fails on leaks)
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1 --log-level info .'
+      - run: python3 scripts/check_plan.py
+      - run: python3 --version
+      - run: python3 -I scripts/check_lint_policy.py
+      - run: python3 -I scripts/check_repo_hygiene.py
+      - run: python3 -I scripts/check_doc_links.py
+      - run: python3 -I -m unittest discover -s tests/scripts -v

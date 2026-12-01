@@ -1,0 +1,490 @@
+[
+  {
+    "id": "CRA-000",
+    "week": 1,
+    "days": "1",
+    "title": "Repository bootstrap",
+    "scope": "Inventory the environment; verify sources and versions; pin the toolchain and lockfiles; create a minimal real workspace, CI and a record of pending decisions.",
+    "acceptance": "Reproducible build and checks; compatibility matrix backed by sources; reviewed baseline; no secrets.",
+    "evidence": "Bootstrap report, logs, versions, commit SHA.",
+    "depends_on": [],
+    "priority": "P0",
+    "status": "DONE",
+    "normative_es": {
+      "title": "Repository bootstrap",
+      "scope": "Inventariar entorno; verificar fuentes y versiones; fijar toolchain y lockfiles; crear workspace mínimo real, CI y decisiones pendientes.",
+      "acceptance": "Compilación y checks reproducibles; matriz de compatibilidad con fuentes; baseline revisada; sin secretos."
+    }
+  },
+  {
+    "id": "CRA-001",
+    "week": 1,
+    "days": "2",
+    "title": "Formal rights model",
+    "scope": "Define types, units, resource profiles, capacity buckets, identifiers and states; rounding and time rules.",
+    "acceptance": "Valid and invalid vectors; the reference model conserves capacity and rejects illegal transitions.",
+    "evidence": "Specifications and test results.",
+    "depends_on": [
+      "CRA-000"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Modelo formal",
+      "scope": "Definir tipos, unidades, perfiles, buckets, identificadores y estados; reglas de redondeo y tiempo.",
+      "acceptance": "Vectores válidos e inválidos; modelo de referencia conserva capacidad y rechaza transiciones ilegales."
+    }
+  },
+  {
+    "id": "CRA-002",
+    "week": 1,
+    "days": "3–4",
+    "title": "Capacity and offer registry",
+    "scope": "Implement ComputeRegistry; provider authorization; profiles and signed statements; prevent duplicate identifiers and overlapping windows within a declared domain.",
+    "acceptance": "An authorized provider publishes; a third party cannot modify; active capacity is immutable; a domain collision is rejected.",
+    "evidence": "WASM, authorization and overlap tests.",
+    "depends_on": [
+      "CRA-001"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Registro de capacidad y ofertas",
+      "scope": "Implementar ComputeRegistry; autorización de proveedor; perfiles y declaraciones firmadas; impedir identificadores duplicados y solapamientos dentro del dominio.",
+      "acceptance": "Proveedor autorizado publica; tercero no modifica; capacidad activa inmutable; colisión de dominio rechazada."
+    }
+  },
+  {
+    "id": "CRA-003",
+    "week": 1,
+    "days": "5",
+    "title": "Basic reservations",
+    "scope": "Implement CommitmentManager and its reference model; reserve and cancel before execution; version and request_id; no custody yet.",
+    "acceptance": "With 100 units: 70 accepted, a second 70 rejected; cancellation releases only the unexecuted balance; the no-payment test mode is clearly marked.",
+    "evidence": "Contract and model tests.",
+    "depends_on": [
+      "CRA-002"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Reservas básicas",
+      "scope": "Implementar CommitmentManager y modelo de referencia; reservar y cancelar antes de ejecución; versión y request_id; sin custodia aún.",
+      "acceptance": "100 unidades: 70 aceptadas, 70 rechazadas; cancelación libera solo saldo no ejecutado; modo de prueba sin pago claramente marcado."
+    }
+  },
+  {
+    "id": "CRA-004",
+    "week": 1,
+    "days": "6",
+    "title": "Stellar Testnet deployment",
+    "scope": "Deploy preliminary contracts; RPC client; record a manifest with network, contract IDs, WASM hashes and transactions.",
+    "acceptance": "A reservation and a rejection verifiable on Testnet; a simulation is never reported as a confirmed transaction.",
+    "evidence": "Manifest and sanitized RPC receipts.",
+    "depends_on": [
+      "CRA-003"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Stellar Testnet",
+      "scope": "Desplegar contratos preliminares; cliente RPC; registrar manifest, red, IDs, WASM y transacciones.",
+      "acceptance": "Reserva y rechazo verificables en testnet; no reportar simulación como transacción confirmada."
+    }
+  },
+  {
+    "id": "CRA-005",
+    "week": 1,
+    "days": "7",
+    "title": "W1 gate",
+    "scope": "Run the W1 acceptance matrix; prepare the demo and the Chapter Lead review; freeze the baseline.",
+    "acceptance": "Evidence traceable to a commit SHA; explicit risks and open items; human technical approval before W2.",
+    "evidence": "W1 review package.",
+    "depends_on": [
+      "CRA-004"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Gate W1",
+      "scope": "Ejecutar matriz W1; preparar demo y revisión Chapter Lead; congelar baseline.",
+      "acceptance": "Evidencia trazable al SHA; riesgos y pendientes explícitos; aprobación técnica humana antes de W2."
+    }
+  },
+  {
+    "id": "CRA-006",
+    "week": 2,
+    "days": "8",
+    "title": "Deterministic PoCD",
+    "scope": "Implement compatibility, time, quantity and an allocation witness; typed errors.",
+    "acceptance": "Sufficient aggregate capacity with an incompatible profile is rejected; a tampered witness is rejected.",
+    "evidence": "Vectors and tests.",
+    "depends_on": [
+      "CRA-005"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "PoCD determinista",
+      "scope": "Implementar compatibilidad, tiempo, cantidad y testigo de asignación; errores tipados.",
+      "acceptance": "Capacidad agregada suficiente pero perfil incompatible se rechaza; testigo manipulado se rechaza."
+    }
+  },
+  {
+    "id": "CRA-007",
+    "week": 2,
+    "days": "9",
+    "title": "Allocation",
+    "scope": "Bounded exact enumeration and maximum flow for divisible homogeneous demand; explicit limits.",
+    "acceptance": "Matches an exhaustive oracle; deterministic results; an indivisible inference is never split.",
+    "evidence": "Reproducible results and seeds.",
+    "depends_on": [
+      "CRA-006"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Asignación",
+      "scope": "Enumeración exacta acotada y flujo máximo para demanda divisible homogénea; límites explícitos.",
+      "acceptance": "Comparación con oráculo exhaustivo; resultados deterministas; no dividir inferencia indivisible."
+    }
+  },
+  {
+    "id": "CRA-008",
+    "week": 2,
+    "days": "10",
+    "title": "Economic optimization",
+    "scope": "Minimum feasible price, integer costs, budget and stable tie-breaking; optional penalties.",
+    "acceptance": "Matches the oracle on bounded instances; overflow rejected; timeout distinguished from infeasibility.",
+    "evidence": "Benchmark and tests.",
+    "depends_on": [
+      "CRA-007"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Optimización económica",
+      "scope": "Precio mínimo factible, costos enteros, presupuesto y desempate estable; penalizaciones opcionales.",
+      "acceptance": "Coincide con oráculo en instancias acotadas; overflow rechazado; distingue timeout de infactibilidad."
+    }
+  },
+  {
+    "id": "CRA-009",
+    "week": 2,
+    "days": "11",
+    "title": "Atomic escrow",
+    "scope": "Test SAC asset; reservation with atomic transfer; budget per buyer/perimeter; refund; migrate the W1 environment through a new deployment if needed.",
+    "acceptance": "A failed transfer reverts capacity; balances and liabilities reconcile; the W1 no-payment mode is disabled in the W2 deployment.",
+    "evidence": "Transactions and balances before/after.",
+    "depends_on": [
+      "CRA-008"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Escrow atómico",
+      "scope": "SAC de prueba, reserva con transferencia atómica, presupuesto por comprador/perímetro, reembolso; migración de entorno W1 mediante nuevo despliegue si preciso.",
+      "acceptance": "Fallo de transferencia revierte capacidad; saldo y pasivos conciliados; W1 sin pago deshabilitado en despliegue W2."
+    }
+  },
+  {
+    "id": "CRA-010",
+    "week": 2,
+    "days": "12–13",
+    "title": "PCCC and concurrency",
+    "scope": "On-chain revalidation, versions, idempotency, optional bounded batch, two real buyers.",
+    "acceptance": "Only one of two incompatible reservations is confirmed; a repeated request_id does not duplicate; batch rolls back if implemented.",
+    "evidence": "Hashes, pre/post state, rejection classification.",
+    "depends_on": [
+      "CRA-009"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "PCCC y concurrencia",
+      "scope": "Revalidación on-chain, versiones, idempotencia, batch acotado opcional, dos compradores reales.",
+      "acceptance": "Solo una reserva incompatible se confirma; request_id repetido no duplica; rollback batch si implementado."
+    }
+  },
+  {
+    "id": "CRA-011",
+    "week": 2,
+    "days": "14",
+    "title": "W2 gate",
+    "scope": "Adversarial and model-based tests; budget and atomicity; chapter review.",
+    "acceptance": "No known invariant violations; real conflict evidence; human approval of the next phase.",
+    "evidence": "W2 review package.",
+    "depends_on": [
+      "CRA-010"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Gate W2",
+      "scope": "Pruebas adversariales y model-based; presupuesto y atomicidad; chapter review.",
+      "acceptance": "Sin violaciones conocidas de invariantes; evidencia real de conflicto; aprobación humana de siguiente fase."
+    }
+  },
+  {
+    "id": "CRA-012",
+    "week": 3,
+    "days": "15",
+    "title": "Backend API",
+    "scope": "Axum service with a SQLite projection; endpoints, validation, indexing and reconciliation.",
+    "acceptance": "A reservation cycle via the API without an LLM; RPC state is authoritative; authentication on monetary routes.",
+    "evidence": "OpenAPI and integration tests.",
+    "depends_on": [
+      "CRA-011"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Backend API",
+      "scope": "Axum y SQLite proyección; endpoints, validación, indexación y reconciliación.",
+      "acceptance": "Ciclo de reserva por API sin LLM; estado RPC autoritativo; autenticación en rutas monetarias."
+    }
+  },
+  {
+    "id": "CRA-013",
+    "week": 3,
+    "days": "16",
+    "title": "Agent tools",
+    "scope": "Pydantic schemas, deterministic executor, permissions, isolated signer and budget.",
+    "acceptance": "An out-of-policy tool call is rejected; keys stay out of the LLM's reach.",
+    "evidence": "Policy and schema tests.",
+    "depends_on": [
+      "CRA-012"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Agent tools",
+      "scope": "Schemas Pydantic, ejecutor determinista, permisos, signer aislado y presupuesto.",
+      "acceptance": "Herramienta fuera de política rechazada; claves fuera del alcance LLM."
+    }
+  },
+  {
+    "id": "CRA-014",
+    "week": 3,
+    "days": "17",
+    "title": "Autonomous planner",
+    "scope": "Interpret the goal as a structured intent; swappable LLM and a deterministic reference planner.",
+    "acceptance": "Validated intent; malformed output never triggers payments; defined fallback.",
+    "evidence": "Sanitized traces.",
+    "depends_on": [
+      "CRA-013"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Planner autónomo",
+      "scope": "Interpretar objetivo en intención estructurada; LLM intercambiable y planner determinista de referencia.",
+      "acceptance": "Intención validada; salida malformada no genera pagos; fallback definido."
+    }
+  },
+  {
+    "id": "CRA-015",
+    "week": 3,
+    "days": "18",
+    "title": "Economic execution",
+    "scope": "Integrate discovery, PoCD, optimization, reservation and tracking.",
+    "acceptance": "The cheapest valid offer is acquired; an uncertain state blocks new obligations until reconciled.",
+    "evidence": "Traces and hashes.",
+    "depends_on": [
+      "CRA-014"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Ejecución económica",
+      "scope": "Integrar descubrimiento, PoCD, optimización, reserva y seguimiento.",
+      "acceptance": "Oferta válida más barata adquirida; estado incierto bloquea nueva obligación hasta conciliar."
+    }
+  },
+  {
+    "id": "CRA-016",
+    "week": 3,
+    "days": "19",
+    "title": "Real inference",
+    "scope": "Local CPU gateway or API; separate synthetic adapter; idempotent execution and metering.",
+    "acceptance": "A real response linked to a right; gateway quota is never presented as a cloud reservation.",
+    "evidence": "Execution receipt and output hash.",
+    "depends_on": [
+      "CRA-015"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Inferencia real",
+      "scope": "Gateway local CPU o API; adaptador sintético separado; ejecución idempotente y medición.",
+      "acceptance": "Respuesta real asociada a derecho; no presentar cuota gateway como reserva cloud."
+    }
+  },
+  {
+    "id": "CRA-017",
+    "week": 3,
+    "days": "20",
+    "title": "Receipts and settlement",
+    "scope": "Ed25519 signatures, domain separation, sequencing, buyer acceptance, partial consumption, refund and timeout.",
+    "acceptance": "Forged signatures and replays rejected; single payment; escrow conserved; consumed capacity is not released.",
+    "evidence": "Receipts, tests and transactions.",
+    "depends_on": [
+      "CRA-016"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Recibos y liquidación",
+      "scope": "Firmas Ed25519, dominio, secuencia, aceptación comprador, consumo parcial, reembolso y timeout.",
+      "acceptance": "Firma falsa/replay rechazados; pago único; conserva escrow; capacidad consumida no se libera."
+    }
+  },
+  {
+    "id": "CRA-018",
+    "week": 3,
+    "days": "21",
+    "title": "W3 gate",
+    "scope": "Real end-to-end cycle; chapter review.",
+    "acceptance": "Reservation, real execution and settlement are verifiable; failed cases documented.",
+    "evidence": "W3 review package.",
+    "depends_on": [
+      "CRA-017"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Gate W3",
+      "scope": "Ciclo real extremo a extremo; revisión capítulo.",
+      "acceptance": "Reserva, ejecución real y liquidación verificables; casos fallidos documentados."
+    }
+  },
+  {
+    "id": "CRA-019",
+    "week": 4,
+    "days": "22",
+    "title": "Recovery",
+    "scope": "Replan after a confirmed rejection; limits on attempts, time and budget; reconciliation.",
+    "acceptance": "A second agent chooses an alternative provider; uncertain payments are not repeated.",
+    "evidence": "Traces and hashes.",
+    "depends_on": [
+      "CRA-018"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Recovery",
+      "scope": "Replanificar tras rechazo confirmado; límites de intentos, tiempo, presupuesto y reconciliación.",
+      "acceptance": "Segundo agente elige proveedor alternativo; no repite pagos inciertos."
+    }
+  },
+  {
+    "id": "CRA-020",
+    "week": 4,
+    "days": "23",
+    "title": "Dashboard",
+    "scope": "React/Vite: market, capacity, rights, escrow, transactions.",
+    "acceptance": "State reflects the ledger; synthetic/declared/real labels; read-only without secrets.",
+    "evidence": "Screenshots and UI tests.",
+    "depends_on": [
+      "CRA-018"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Dashboard",
+      "scope": "React/Vite: mercado, capacidad, derechos, escrow, transacciones.",
+      "acceptance": "Estado refleja ledger; etiquetas sintético/declarado/real; lectura sin secretos."
+    }
+  },
+  {
+    "id": "CRA-021",
+    "week": 4,
+    "days": "24",
+    "title": "PoCD visualization",
+    "scope": "Explain rejection, selection, evidence and recovery; concurrency panel.",
+    "acceptance": "An evaluator identifies the cause and verifies the transaction.",
+    "evidence": "Reproducible demo.",
+    "depends_on": [
+      "CRA-019",
+      "CRA-020"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Visualización PoCD",
+      "scope": "Explicar rechazo, selección, evidencia y recuperación; panel de concurrencia.",
+      "acceptance": "Evaluador identifica causa y verifica transacción."
+    }
+  },
+  {
+    "id": "CRA-022",
+    "week": 4,
+    "days": "25",
+    "title": "End-to-end validation",
+    "scope": "Run D1–D6; adversarial tests, TTL/restore, benchmarks, comparison with a baseline.",
+    "acceptance": "Complete invariant matrix; zero observed violations; costs and failures reported.",
+    "evidence": "Logs, CSV, manifest.",
+    "depends_on": [
+      "CRA-021"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Validación E2E",
+      "scope": "Ejecutar D1–D6; adversariales, TTL/restore, benchmarks, comparación con baseline.",
+      "acceptance": "Matriz de invariantes completa; cero violaciones observadas; costos y fallos reportados."
+    }
+  },
+  {
+    "id": "CRA-023",
+    "week": 4,
+    "days": "26",
+    "title": "Experimental Privacy-Preserving Feasibility",
+    "scope": "EXPERIMENTAL — NON_BLOCKING. Undertaken only if mandatory work is on track and the item is approved; otherwise deferred with a documented rationale. Not a mandatory MVP deliverable, and no production-ready verification is promised.",
+    "acceptance": "Feasibility assessment delivered (or a documented deferral); assumptions, limitations and any measurements stated; no claim of on-chain or production verification unless actually demonstrated.",
+    "evidence": "Feasibility report or deferral justification.",
+    "depends_on": [
+      "CRA-022"
+    ],
+    "priority": "P2",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "CRA-024",
+    "week": 4,
+    "days": "27",
+    "title": "Documentation and release candidate",
+    "scope": "Reproducible guide, security, limitations, release candidate, secret audit and IP boundary.",
+    "acceptance": "Independent reproduction; complete manifest; publication approval pending or explicit.",
+    "evidence": "Release candidate and checklist.",
+    "depends_on": [
+      "CRA-022"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Documentación y RC",
+      "scope": "Guía reproducible, seguridad, limitaciones, release candidate, auditoría de secretos y frontera IP.",
+      "acceptance": "Reproducción independiente; manifest completo; aprobación de publicación pendiente o explícita."
+    }
+  },
+  {
+    "id": "CRA-025",
+    "week": 4,
+    "days": "28",
+    "title": "Release and final review",
+    "scope": "Demo, video, final package, authorized tag, Chapter Lead feedback.",
+    "acceptance": "D1–D6 demonstrated or gaps explicit; agreed scope traced; no SDF approval claimed without evidence.",
+    "evidence": "W4 package and release notes.",
+    "depends_on": [
+      "CRA-024"
+    ],
+    "priority": "P0",
+    "status": "NOT_STARTED",
+    "normative_es": {
+      "title": "Release y revisión final",
+      "scope": "Demo, vídeo, paquete final, tag autorizado privado por defecto, feedback Chapter Lead.",
+      "acceptance": "D1–D6 demostrados o brechas explícitas; alcance acordado trazado; no declarar aprobación SDF sin evidencia."
+    }
+  }
+]

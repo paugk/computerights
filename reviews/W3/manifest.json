@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "week": 3,
+  "milestone": "W3",
+  "title": "Autonomous Procurement Agent",
+  "status": "PLANNED",
+  "funding_phase": "PRE_AWARD",
+  "chapter_status": "NOT_STARTED",
+  "sdf_status": "NOT_CONFIRMED",
+  "external_review": {
+    "feedback_ref": null,
+    "sdf_evidence_ref": null
+  },
+  "candidate_commit": null,
+  "network": null,
+  "contracts": [],
+  "transactions": [],
+  "deliverables": [
+    {
+      "id": "W3-D01",
+      "title": "Backend API",
+      "issues": [
+        "CRA-012"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "A reservation cycle via the API without an LLM; RPC state is authoritative; authentication on monetary routes.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W3-D02",
+      "title": "Agent tools",
+      "issues": [
+        "CRA-013"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "An out-of-policy tool call is rejected; keys stay out of the LLM's reach.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W3-D03",
+      "title": "Autonomous planner",
+      "issues": [
+        "CRA-014"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Validated intent; malformed output never triggers payments; defined fallback.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W3-D04",
+      "title": "Economic execution",
+      "issues": [
+        "CRA-015"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "The cheapest valid offer is acquired; an uncertain state blocks new obligations until reconciled.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W3-D05",
+      "title": "Real inference",
+      "issues": [
+        "CRA-016"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "A real response linked to a right; gateway quota is never presented as a cloud reservation.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W3-D06",
+      "title": "Receipts and settlement",
+      "issues": [
+        "CRA-017"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "Forged signatures and replays rejected; single payment; escrow conserved; consumed capacity is not released.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W3-D07",
+      "title": "W3 gate",
+      "issues": [
+        "CRA-018"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "Reservation, real execution and settlement are verifiable; failed cases documented.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    }
+  ],
+  "note": "Public manifest. Validated by scripts/validate_milestone_evidence.py; validation never implies Chapter or SDF acceptance."
+}

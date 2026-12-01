@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "week": 4,
+  "milestone": "W4",
+  "title": "Validation and Developer Release",
+  "status": "PLANNED",
+  "funding_phase": "PRE_AWARD",
+  "chapter_status": "NOT_STARTED",
+  "sdf_status": "NOT_CONFIRMED",
+  "external_review": {
+    "feedback_ref": null,
+    "sdf_evidence_ref": null
+  },
+  "candidate_commit": null,
+  "network": null,
+  "contracts": [],
+  "transactions": [],
+  "deliverables": [
+    {
+      "id": "W4-D01",
+      "title": "Recovery",
+      "issues": [
+        "CRA-019"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "A second agent chooses an alternative provider; uncertain payments are not repeated.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W4-D02",
+      "title": "Dashboard",
+      "issues": [
+        "CRA-020"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "State reflects the ledger; synthetic/declared/real labels; read-only without secrets.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W4-D03",
+      "title": "PoCD visualization",
+      "issues": [
+        "CRA-021"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "An evaluator identifies the cause and verifies the transaction.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W4-D04",
+      "title": "End-to-end validation",
+      "issues": [
+        "CRA-022"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "Complete invariant matrix; zero observed violations; costs and failures reported.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W4-D05",
+      "title": "Experimental Privacy-Preserving Feasibility",
+      "issues": [
+        "CRA-023"
+      ],
+      "kind": "EXPERIMENTAL",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Feasibility assessment delivered (or a documented deferral); assumptions, limitations and any measurements stated; no claim of on-chain or production verification unless actually demonstrated.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W4-D06",
+      "title": "Documentation and release candidate",
+      "issues": [
+        "CRA-024"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Independent reproduction; complete manifest; publication approval pending or explicit.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W4-D07",
+      "title": "Release and final review",
+      "issues": [
+        "CRA-025"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "D1–D6 demonstrated or gaps explicit; agreed scope traced; no SDF approval claimed without evidence.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    }
+  ],
+  "note": "Public manifest. Validated by scripts/validate_milestone_evidence.py; validation never implies Chapter or SDF acceptance."
+}

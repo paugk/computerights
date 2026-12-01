@@ -1,0 +1,16 @@
+{
+  "award_status": "PRE_AWARD",
+  "funded_baseline_commit": null,
+  "current_week": 1,
+  "weekly_gates": {
+    "W1": "IN_PROGRESS",
+    "W2": "PLANNED",
+    "W3": "PLANNED",
+    "W4": "PLANNED"
+  },
+  "chapter_review_status": "NOT_STARTED",
+  "sdf_status": "NOT_CONFIRMED",
+  "statement_of_work": "DRAFT_PRE_AWARD_NOT_APPROVED",
+  "distribution": "OPEN_SOURCE (Apache-2.0)",
+  "note": "Public projection. Development provenance: curated distribution of an independently maintained engineering project."
+}

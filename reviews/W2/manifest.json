@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "week": 2,
+  "milestone": "W2",
+  "title": "Economic Feasibility and PCCC",
+  "status": "PLANNED",
+  "funding_phase": "PRE_AWARD",
+  "chapter_status": "NOT_STARTED",
+  "sdf_status": "NOT_CONFIRMED",
+  "external_review": {
+    "feedback_ref": null,
+    "sdf_evidence_ref": null
+  },
+  "candidate_commit": null,
+  "network": null,
+  "contracts": [],
+  "transactions": [],
+  "deliverables": [
+    {
+      "id": "W2-D01",
+      "title": "Deterministic PoCD",
+      "issues": [
+        "CRA-006"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Sufficient aggregate capacity with an incompatible profile is rejected; a tampered witness is rejected.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W2-D02",
+      "title": "Allocation",
+      "issues": [
+        "CRA-007"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Matches an exhaustive oracle; deterministic results; an indivisible inference is never split.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W2-D03",
+      "title": "Economic optimization",
+      "issues": [
+        "CRA-008"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "Matches the oracle on bounded instances; overflow rejected; timeout distinguished from infeasibility.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W2-D04",
+      "title": "Atomic escrow",
+      "issues": [
+        "CRA-009"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "A failed transfer reverts capacity; balances and liabilities reconcile; the W1 no-payment mode is disabled in the W2 deployment.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W2-D05",
+      "title": "PCCC and concurrency",
+      "issues": [
+        "CRA-010"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": true,
+      "acceptance": "Only one of two incompatible reservations is confirmed; a repeated request_id does not duplicate; batch rolls back if implemented.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    },
+    {
+      "id": "W2-D06",
+      "title": "W2 gate",
+      "issues": [
+        "CRA-011"
+      ],
+      "kind": "MANDATORY",
+      "status": "NOT_STARTED",
+      "funding_phase": "PRE_AWARD",
+      "requires_testnet": false,
+      "acceptance": "No known invariant violations; real conflict evidence; human approval of the next phase.",
+      "commits": [],
+      "ci_runs": [],
+      "evidence": []
+    }
+  ],
+  "note": "Public manifest. Validated by scripts/validate_milestone_evidence.py; validation never implies Chapter or SDF acceptance."
+}

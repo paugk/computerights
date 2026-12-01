@@ -1,0 +1,6 @@
+# Pinned toolchain (Rust 1.100.1). See docs/development/setup.md.
+[toolchain]
+channel = "1.100.1"
+targets = ["wasm32v1-none"]
+components = ["rustfmt", "clippy"]
+profile = "minimal"
