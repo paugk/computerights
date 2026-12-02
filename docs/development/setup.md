@@ -60,5 +60,22 @@ python3 -I -m unittest discover -s tests/scripts -v
 ```
 `validate_milestone_evidence.py` uses Git to check that cited commits exist. In a shallow clone, pass `--no-git` or fetch the full history.
 
-## 7. Not yet available
-There are no commands yet for the protocol contracts, Testnet deployment, the API, the agent, the inference adapters or the dashboard. They will be documented with the issues that implement them ([roadmap](../../reviews/README.md)).
+## 7. Deploy and invoke the toolchain probe on Stellar Testnet (infrastructure validation)
+This repeats the pre-award infrastructure baseline recorded in [reviews/W1/transactions.md](../../reviews/W1/transactions.md) with your own Testnet account. The probe is **not** a functional economic contract. Use Testnet only; never use a key that holds real funds, and never commit `.stellar/` or any secret key.
+```bash
+stellar keys generate my-testnet --network testnet --fund   # Testnet-only identity, funded by Friendbot
+stellar contract build --locked
+sha256sum target/wasm32v1-none/release/toolchain_probe.wasm # ac209a2f…887a
+stellar contract upload --wasm target/wasm32v1-none/release/toolchain_probe.wasm \
+  --source-account my-testnet --network testnet            # prints the WASM hash and the upload transaction
+stellar contract deploy --wasm-hash ac209a2f5f99a2e9667f55df78d2460e0f4fcb4bf2e8bcb1ea3759b0cc5b887a \
+  --source-account my-testnet --network testnet            # prints the deployment transaction and the contract ID (C…)
+stellar contract invoke --id <contract-id> --source-account my-testnet --network testnet \
+  -- put --who "$(stellar keys address my-testnet)" --value 42 --threshold 100 --extend_to 100000
+stellar contract invoke --id <contract-id> --source-account my-testnet --network testnet --send=no \
+  -- get --who "$(stellar keys address my-testnet)"         # 42 (read-only simulation)
+```
+Each submitted transaction prints its hash and a Stellar Expert link. A transaction counts only once it is confirmed (RPC `getTransaction` status `SUCCESS`); a simulation is not a transaction. Verified on 2026-12-02 with Stellar CLI 30.0.1.
+
+## 8. Not yet available
+There are no commands yet for the protocol contracts, their Testnet deployment, the API, the agent, the inference adapters or the dashboard. They will be documented with the issues that implement them ([roadmap](../../reviews/README.md)).

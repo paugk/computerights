@@ -12,9 +12,47 @@
     "sdf_evidence_ref": null
   },
   "candidate_commit": null,
-  "network": null,
-  "contracts": [],
-  "transactions": [],
+  "network": "testnet",
+  "contracts": [
+    {
+      "name": "toolchain-probe",
+      "network": "testnet",
+      "contract_id": "CDGIBML6X77GVYIHSLZKPL7UVM6N3YQXT6FSX3N7K2DD7JAG5T7OSLB3",
+      "wasm_sha256": "ac209a2f5f99a2e9667f55df78d2460e0f4fcb4bf2e8bcb1ea3759b0cc5b887a",
+      "source_commit": "f360b6fc9fdbc9abd6b1fcde158a99d16c5dff7c",
+      "role": "PRE_AWARD_INFRASTRUCTURE_VALIDATION",
+      "deliverables": []
+    }
+  ],
+  "transactions": [
+    {
+      "kind": "upload_wasm",
+      "network": "testnet",
+      "hash": "1d86e07fabb718d4be8fa0723cee09ff14229c442521c7e7f38642e04e323b12",
+      "ledger": 6038775,
+      "contract_id": "CDGIBML6X77GVYIHSLZKPL7UVM6N3YQXT6FSX3N7K2DD7JAG5T7OSLB3",
+      "role": "PRE_AWARD_INFRASTRUCTURE_VALIDATION",
+      "deliverables": []
+    },
+    {
+      "kind": "deploy",
+      "network": "testnet",
+      "hash": "8158523d9bb8f36fc91edda45e3f7189d370eb1ea9fb2067c23972912120e257",
+      "ledger": 6038776,
+      "contract_id": "CDGIBML6X77GVYIHSLZKPL7UVM6N3YQXT6FSX3N7K2DD7JAG5T7OSLB3",
+      "role": "PRE_AWARD_INFRASTRUCTURE_VALIDATION",
+      "deliverables": []
+    },
+    {
+      "kind": "invoke",
+      "network": "testnet",
+      "hash": "3232aec79fc852cf1de4985154c2eb88caee35e204a3da09efc070d9c4df8f63",
+      "ledger": 6038778,
+      "contract_id": "CDGIBML6X77GVYIHSLZKPL7UVM6N3YQXT6FSX3N7K2DD7JAG5T7OSLB3",
+      "role": "PRE_AWARD_INFRASTRUCTURE_VALIDATION",
+      "deliverables": []
+    }
+  ],
   "deliverables": [
     {
       "id": "W1-D01",
@@ -27,18 +65,40 @@
       "funding_phase": "PRE_AWARD",
       "requires_testnet": false,
       "acceptance": "Reproducible build and checks; compatibility matrix backed by sources; reviewed baseline; no secrets.",
-      "commits": [],
-      "ci_runs": [],
+      "commits": [
+        "e2ab0e978eb32a588688e73a90336894962864bf"
+      ],
+      "ci_runs": [
+        {
+          "workflow": "Rust / Soroban workspace",
+          "run_id": 46767180650,
+          "url": "https://github.com/paugk/computerights/actions/runs/46767180650",
+          "head_sha": "e2ab0e978eb32a588688e73a90336894962864bf",
+          "conclusion": "success"
+        },
+        {
+          "workflow": "Planning consistency",
+          "run_id": 46767181102,
+          "url": "https://github.com/paugk/computerights/actions/runs/46767181102",
+          "head_sha": "e2ab0e978eb32a588688e73a90336894962864bf",
+          "conclusion": "success"
+        },
+        {
+          "workflow": "Milestone evidence",
+          "run_id": 46767184633,
+          "url": "https://github.com/paugk/computerights/actions/runs/46767184633",
+          "head_sha": "e2ab0e978eb32a588688e73a90336894962864bf",
+          "conclusion": "success"
+        }
+      ],
       "evidence": [
         {
           "path": "reviews/W1/CRA-000.md",
-          "sha256": "11dadf51bbe7a3c02580e5cb02288982343e1c5c93dd8cc614557e8a94d00401"
+          "sha256": "f984c0e889616af30902be1117e6501b82abe96227e73195e92b1ae87b667646"
         }
       ],
-      "evidence_scope": "INTERNAL_ENGINEERING",
-      "internal_evidence_ref": "reviews/W1/CRA-000.md",
-      "ratification_ref": "reviews/W1/CRA-000.md",
-      "public_verification": "PENDING — first public CI run on the first public commit"
+      "evidence_scope": "PUBLIC",
+      "ratification_ref": "reviews/W1/CRA-000.md"
     },
     {
       "id": "W1-D02",

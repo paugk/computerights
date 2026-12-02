@@ -4,7 +4,7 @@
 
 ComputeRights Agent enables autonomous buyers to acquire and consume computational entitlements under verifiable capacity, compatibility and budget constraints, using Stellar and Soroban for economic commitment enforcement and settlement.
 
-> **Status: early development, pre-award.** Only the toolchain baseline exists today. The protocol, contracts, agent and dashboard described below are **planned**, not implemented. See [Current implementation status](#8-current-implementation-status).
+> **Status: early development, pre-award.** Only the toolchain baseline exists today, plus a Stellar Testnet deployment of the non-production toolchain probe used for infrastructure validation. The protocol, contracts, agent and dashboard described below are **planned**, not implemented. See [Current implementation status](#8-current-implementation-status).
 
 ## 1. Project overview
 ComputeRights Agent is an open-source, Stellar-native computational procurement system designed to enable AI agents to discover, evaluate, reserve, acquire, and consume computational resources under verifiable capacity, compatibility, and budget constraints.
@@ -62,14 +62,15 @@ python3 -I -m unittest discover -s tests/scripts
 |---|---|
 | Pinned Rust/Soroban toolchain, Cargo workspace, CI, planning and evidence checks | **Implemented** |
 | Toolchain probe contract (non-production compatibility fixture) | **Implemented**, not part of the protocol |
+| Stellar Testnet infrastructure baseline: probe deployed and invoked ([evidence](reviews/W1/transactions.md)) | **Done**: preliminary infrastructure validation only, not a functional economic contract |
 | Formal rights model (CRA-001) | Planned, next |
-| Capacity registry, reservations, Testnet deployment (W1) | Planned |
+| Capacity registry, reservations, protocol contract deployment on Testnet (W1) | Planned |
 | PoCD, allocation, optimization, escrow, PCCC (W2) | Planned |
 | API, agent, real inference, receipts and settlement (W3) | Planned |
 | Recovery, dashboard, end-to-end validation, release (W4) | Planned |
 | Experimental privacy-preserving feasibility study (CRA-023) | Experimental — non-blocking; not an MVP deliverable |
 
-Nothing in the planned rows is operational. No contract is deployed to Testnet yet.
+Nothing in the planned rows is operational. The only contract on Stellar Testnet is the toolchain probe ([`CDGIBM…7OSLB3`](https://stellar.expert/explorer/testnet/contract/CDGIBML6X77GVYIHSLZKPL7UVM6N3YQXT6FSX3N7K2DD7JAG5T7OSLB3)). It validates the build, deployment and invocation path and holds no funds or economic state. No protocol contract (ComputeRegistry, CommitmentManager, PoCD, PCCC) is implemented or deployed.
 
 ## 9. Development roadmap
 | Milestone | Theme | Issues |

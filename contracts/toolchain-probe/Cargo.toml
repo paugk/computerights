@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 license.workspace = true
-description = "Toolchain compatibility probe for Rust/Soroban/Stellar CLI. Not protocol logic; never deployed."
+description = "Toolchain compatibility probe for Rust/Soroban/Stellar CLI. Not protocol logic; deployed on Testnet only as a pre-award infrastructure validation probe."
 
 [lints]
 workspace = true

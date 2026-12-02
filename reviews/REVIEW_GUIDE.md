@@ -32,7 +32,7 @@ python3 scripts/check_plan.py
 ```
 
 ## 6. Testnet claims
-Only confirmed transactions count; simulations do not. Each week's `transactions.md` will list contract IDs and transaction hashes once they exist. Verify them on a Stellar Testnet explorer or through RPC `getTransaction`. None exist yet.
+Only confirmed transactions count; simulations do not. Each week's `transactions.md` will list contract IDs and transaction hashes once they exist. Verify them on a Stellar Testnet explorer or through RPC `getTransaction`. So far only the pre-award infrastructure baseline exists: the non-production toolchain probe ([W1/transactions.md](W1/transactions.md)). No protocol contract is deployed.
 
 ## 7. Known boundaries
 - The toolchain probe is a compatibility fixture, not protocol functionality.

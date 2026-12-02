@@ -6,7 +6,7 @@ Public implementation and public validation track the **functional completeness*
 
 | Week | Issue | Acceptance criterion | Status | Public implementation | Public validation | Testnet | Evidence |
 |---|---|---|---|---|---|---|---|
-| W1 | [CRA-000](../docs/issues/CRA-000.md) | Reproducible build and checks; compatibility matrix backed by sources; reviewed baseline; no secrets. | Done | Publication pending | Pending | No | [internal engineering summary](W1/CRA-000.md) |
+| W1 | [CRA-000](../docs/issues/CRA-000.md) | Reproducible build and checks; compatibility matrix backed by sources; reviewed baseline; no secrets. | Done | Validated by public CI | Pass | No | [internal engineering summary](W1/CRA-000.md) |
 | W1 | [CRA-001](../docs/issues/CRA-001.md) | Valid and invalid vectors; the reference model conserves capacity and rejects illegal transitions. | Not started | Planned | Planned | No | — |
 | W1 | [CRA-002](../docs/issues/CRA-002.md) | An authorized provider publishes; a third party cannot modify; active capacity is immutable; a domain collision is rejected. | Not started | Planned | Planned | No | — |
 | W1 | [CRA-003](../docs/issues/CRA-003.md) | With 100 units: 70 accepted, a second 70 rejected; cancellation releases only the unexecuted balance; the no-payment test mode is clearly marked. | Not started | Planned | Planned | No | — |
