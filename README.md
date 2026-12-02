@@ -9,7 +9,7 @@ ComputeRights Agent enables autonomous buyers to acquire and consume computation
 ## 1. Project overview
 ComputeRights Agent is an open-source, Stellar-native computational procurement system designed to enable AI agents to discover, evaluate, reserve, acquire, and consume computational resources under verifiable capacity, compatibility, and budget constraints.
 
-The protocol combines Proof of Computational Coverage (PoCD), concurrent commitment control (PCCC), economic optimization, and autonomous procurement to enforce computational rights and prevent incompatible commitments within registered capacity.
+The protocol combines Proof of Computational Deliverability (PoCD), concurrent commitment control (PCCC), economic optimization, and autonomous procurement to enforce computational rights and prevent incompatible commitments within registered capacity.
 
 Providers declare computational capacity and publish offers, while autonomous agents evaluate resource availability, acquire computational rights through escrowed payments, execute real inference workloads, and settle against signed execution receipts.
 
@@ -24,7 +24,7 @@ Autonomous agents can call inference APIs, but they cannot easily make a binding
 
 ## 3. Solution
 - A **computational rights model**: resource profiles, capacity buckets with explicit accounting (capacity = consumed + held + free), and rights with a lifecycle (reserved → executing → delivered → settled, or cancelled or expired).
-- A **bounded feasibility check (PoCD)** that verifies a demand is covered by compatible, available capacity and produces an allocation witness.
+- **PoCD (Proof of Computational Deliverability)**: a bounded feasibility check. It establishes that a demand is covered by registered capacity (*computational coverage*) that is compatible with the requested resource profile and fits the time window and the budget, under the protocol's assumptions, and it produces an allocation witness. It does not verify physical resources or guarantee future execution.
 - **Commitment control (PCCC)** that revalidates every reservation on-chain against versioned state, so concurrent buyers cannot overcommit capacity.
 - **Escrow and settlement** in a Stellar Asset Contract test asset, with buyer acceptance, partial consumption and refunds.
 - An **agent** that plans procurement, but whose LLM component never holds keys or bypasses a deterministic policy executor.

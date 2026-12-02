@@ -11,6 +11,8 @@ This is the **proposed** architecture of the MVP. Apart from the toolchain probe
 | 4 | Agent execution layer | A planner turns a goal into a structured intent; a deterministic policy executor holds keys and enforces limits | `agent/`, `services/` | Not started (CRA-012…015, 019) |
 | 5 | Provider and evidence layer | Synthetic, local and external inference adapters; signed usage receipts | `adapters/` | Not started (CRA-016…017) |
 
+**PoCD — Proof of Computational Deliverability.** A bounded, deterministic feasibility check: it establishes that a demand is covered by registered capacity (*computational coverage*), taking into account resource compatibility, time windows, budget limits and the protocol's assumptions, and it produces an allocation witness. Feasibility is relative to the capacity providers declare. PoCD does not verify physical resources and does not guarantee future execution.
+
 ## 2. Stellar integration
 - **Soroban contracts.** ComputeRegistry records authorized providers, their resource profiles, declared capacity and offers. CommitmentManager records reservations (rights), admits or rejects them against capacity, holds escrow and settles.
 - **Stellar Asset Contract (SAC).** Payments use a Testnet SAC asset. A reservation transfers the payment into escrow in the **same transaction** that admits it, so a rejected reservation has no economic effect.
